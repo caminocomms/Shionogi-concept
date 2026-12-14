@@ -1,0 +1,19 @@
+// Cloudflare Worker for the Colloquium concept site.
+// The Worker (worker/index.js) is the edge password gate; index.html is served as a static asset behind it.
+// Files that are not part of the site are excluded by .assetsignore.
+// Deploy: npx wrangler deploy   (see README.md)
+{
+  "name": "colloquium-concept",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    // Every request goes through the Worker first, so nothing is visible before the password
+    "run_worker_first": true
+  },
+  "routes": [{ "pattern": "colloquium-concept.caminolabs.ai", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}
